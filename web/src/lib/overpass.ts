@@ -3,18 +3,29 @@ import { USER_AGENT, fetchWithTimeout, isAbortError } from "./http";
 
 export type PlaceKind = "toilet" | "bar";
 
+export type PlaceSource = "amap" | "openstreetmap";
+
+export type PlacePhotoHint = {
+  url: string;
+  attribution: string;
+  license?: string;
+};
+
 export type OsmPlace = {
   id: string;
-  osmType: "node" | "way" | "relation";
-  osmId: number;
+  osmType?: "node" | "way" | "relation";
+  osmId?: number;
   kind: PlaceKind;
   name: string;
   named: boolean;
   lat: number;
   lon: number;
+  gcjLat?: number;
+  gcjLon?: number;
   distanceMeters: number;
   tags: Record<string, string>;
-  source: "openstreetmap";
+  source: PlaceSource;
+  photoHint?: PlacePhotoHint;
 };
 
 export type OverpassElement = {

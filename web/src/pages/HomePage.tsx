@@ -1,14 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { formatDistance, mapsGeoUri, osmMapUrl, type Coord } from "../lib/geo";
-import { searchPlace, reverseGeocode, type GeocodeHit } from "../lib/geocode";
+import { formatDistance, type Coord } from "../lib/geo";
+import { type GeocodeHit } from "../lib/geocode";
 import { requestGps } from "../lib/location";
-import {
-  fetchNearbyPlaces,
-  nearestByKind,
-  overpassSourceLabel,
-  type OsmPlace,
-} from "../lib/overpass";
+import { nearestByKind, type OsmPlace } from "../lib/overpass";
+import { fetchNearby, lookupLabel, searchLocation } from "../lib/nearby";
+import { amapNavigationUrl, amapMarkerUrl, fetchAmapStaticMap } from "../lib/amap";
+import { gcjOf } from "../lib/coord-cn";
 import {
   osmTileSketch,
   resolvePhoto,
@@ -16,7 +14,7 @@ import {
 } from "../lib/photos";
 import { writeHighlights } from "../lib/ai";
 import { factsFromTags } from "../lib/facts";
-import { hasApiKey, loadSettings } from "../lib/storage";
+import { hasAmapKey, hasApiKey, loadAmapKey, loadSettings } from "../lib/storage";
 
 type PlaceCard = OsmPlace & {
   photo: Photo | null;
@@ -45,16 +43,21 @@ export function HomePage() {
   const [manualError, setManualError] = useState<string | null>(null);
   const searchSeq = useRef(0);
   const ready = hasApiKey();
+  const mapReady = hasAmapKey();
+  const [notice, setNotice] = useState<string | null>(
+    mapReady ? null : "要在大陆稳定查找附近，请到设置里填写你自己的免费高德 Web 服务 Key。官方接口在国内可直连，无需 VPN。没有 Key 时会尝试备用国际接口，但不能保证能查到。",
+  );
 
   const runSearch = useCallback(async (coord: Coord) => {
     const seq = ++searchSeq.current;
     setLoadingPlaces(true);
     setPlacesError(null);
     try {
-      const result = await fetchNearbyPlaces(coord);
+      const result = await fetchNearby(coord);
       if (seq !== searchSeq.current) return;
       setRadiusM(result.radiusM);
-      setSourceLabel(overpassSourceLabel(result.endpoint));
+      setSourceLabel(result.sourceLabel);
+      setNotice(result.notice);
       const split = nearestByKind(result.places);
       const toCards = (list: OsmPlace[]): PlaceCard[] =>
         list.map((p) => ({
@@ -87,7 +90,7 @@ export function HomePage() {
         label: null,
         accuracyM: result.accuracyM,
       });
-      void reverseGeocode(result.coord).then((label) => {
+      void lookupLabel(result.coord).then((label) => {
         setLoc((prev) =>
           prev.status === "gps" &&
           prev.coord.lat === result.coord.lat &&
@@ -116,7 +119,7 @@ export function HomePage() {
   async function onManualSearch() {
     setManualError(null);
     try {
-      const found = await searchPlace(manualQ, coord ?? undefined);
+      const found = await searchLocation(manualQ, coord ?? undefined);
       if (found.length === 0) {
         setHits([]);
         setManualError("没有找到这个位置。换个地名再试试。");
@@ -146,11 +149,17 @@ export function HomePage() {
             {loc.status === "locating" ? "定位中" : "重新定位"}
           </button>
         </div>
-        {!ready ? (
+        {!mapReady || !ready ? (
           <div className="btn-row">
-            <Link to="/settings" className="btn btn-accent" style={{ textDecoration: "none" }}>
-              先填写 API
-            </Link>
+            {!mapReady ? (
+              <Link to="/settings" className="btn btn-accent" style={{ textDecoration: "none" }}>
+                填写高德 Key
+              </Link>
+            ) : (
+              <Link to="/settings" className="btn btn-ghost" style={{ textDecoration: "none" }}>
+                再填写 AI 接口
+              </Link>
+            )}
           </div>
         ) : null}
       </section>
@@ -188,6 +197,20 @@ export function HomePage() {
           <button className="text-btn" type="button" onClick={() => setShowManual((v) => !v)}>
             改用手输位置
           </button>
+        </div>
+      ) : null}
+
+      {notice && !placesError ? (
+        <div className="banner">
+          <h2>{mapReady ? "查找说明" : "还需要高德 Key"}</h2>
+          <p>{notice}</p>
+          {!mapReady ? (
+            <div className="btn-row">
+              <Link to="/settings" className="btn btn-accent" style={{ textDecoration: "none" }}>
+                去设置填写
+              </Link>
+            </div>
+          ) : null}
         </div>
       ) : null}
 
@@ -229,9 +252,12 @@ export function HomePage() {
             places={bars}
           />
           <p className="foot">
-            地点来自 OpenStreetMap，按直线距离由近到远排列。
+            地点按直线距离由近到远排列。
             {sourceLabel ? `本次经 ${sourceLabel} 查询。` : ""}
-            地图数据 © OpenStreetMap contributors。实拍照片目前主要来自维基媒体，在大陆可能打不开；没有实拍时会标明，不会用生成图或图库冒充。
+            {sourceLabel?.includes("高德")
+              ? " 坐标已在手机 GPS（WGS-84）与高德（GCJ-02）之间换算，距离和「怎么走」不会用错坐标系。"
+              : " 地图数据 © OpenStreetMap contributors。备用国际接口在大陆可能不稳定。"}
+            {" "}只有该地点自带官方实拍链接时才显示照片；没有就标明「没有实拍照片」，不会用生成图或图库冒充。
             {radiusM ? ` 本次检索范围约 ${radiusM >= 1000 ? `${radiusM / 1000} km` : `${radiusM} m`}。` : ""}
           </p>
         </>
@@ -304,8 +330,9 @@ function PlaceSection({
 
 function Card({ place }: { place: PlaceCard }) {
   const facts = factsFromTags(place);
-  const geo = mapsGeoUri({ lat: place.lat, lon: place.lon }, place.name);
-  const osm = osmMapUrl({ lat: place.lat, lon: place.lon });
+  const gcj = gcjOf(place);
+  const walk = amapNavigationUrl(gcj, place.name);
+  const mapLink = amapMarkerUrl(gcj, place.name);
   const photo = place.photo;
   const [photoBroken, setPhotoBroken] = useState(false);
   const showPhoto = photo?.status === "real" && !photoBroken;
@@ -348,8 +375,8 @@ function Card({ place }: { place: PlaceCard }) {
           <div className="highlights muted">{place.highlightsNote}</div>
         )}
         <div className="card-actions">
-          <a href={geo}>怎么走</a>
-          <a href={osm} target="_blank" rel="noreferrer">
+          <a href={walk}>怎么走</a>
+          <a href={mapLink} target="_blank" rel="noreferrer">
             在地图打开
           </a>
         </div>
@@ -359,17 +386,52 @@ function Card({ place }: { place: PlaceCard }) {
 }
 
 function Placeholder({ place }: { place: OsmPlace }) {
+  const gcj = gcjOf(place);
+  const amapKey = loadAmapKey();
+  const [amapUrl, setAmapUrl] = useState<string | null>(null);
+  const [amapTried, setAmapTried] = useState(!amapKey);
   const sketch = osmTileSketch(place.lat, place.lon);
   const [index, setIndex] = useState(0);
-  const url = sketch.urls[index];
-  const showSketch = Boolean(url);
+  const osmUrl = !amapUrl && amapTried ? sketch.urls[index] : undefined;
+  const showSketch = Boolean(amapUrl || osmUrl);
+
+  useEffect(() => {
+    if (!amapKey) return;
+    let active = true;
+    let created: string | null = null;
+    void fetchAmapStaticMap(gcj, amapKey).then((url) => {
+      if (!active) {
+        if (url) URL.revokeObjectURL(url);
+        return;
+      }
+      created = url;
+      setAmapUrl(url);
+      setAmapTried(true);
+    });
+    return () => {
+      active = false;
+      if (created) URL.revokeObjectURL(created);
+    };
+  }, [amapKey, gcj.lat, gcj.lon]);
+
+  const credit = amapUrl
+    ? "位置示意来自高德地图，不是实拍照片"
+    : `${sketch.attribution} ${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`;
+
   return (
     <div className="media-ph" style={showSketch ? { padding: 0, position: "relative", overflow: "hidden" } : undefined}>
-      {url ? (
+      {amapUrl ? (
+        <img
+          className="map-tile"
+          src={amapUrl}
+          alt={`${place.name} 附近的高德地图位置示意，不是该地点的实拍照片`}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
+      ) : osmUrl ? (
         <>
           <img
             className="map-tile"
-            src={url}
+            src={osmUrl}
             alt={`${place.name} 附近的 OpenStreetMap 位置示意，不是该地点的实拍照片`}
             style={{
               position: "absolute",
@@ -404,9 +466,7 @@ function Placeholder({ place }: { place: OsmPlace }) {
         }
       >
         <div>没有实拍照片</div>
-        <div className="ph-sub">
-          {sketch.attribution} {place.lat.toFixed(5)}, {place.lon.toFixed(5)}
-        </div>
+        <div className="ph-sub">{credit}</div>
       </div>
     </div>
   );
@@ -423,6 +483,16 @@ async function enrich(
   const all = [...toilets, ...bars];
 
   const withPhotos = await mapPool(all, 4, async (place) => {
+    if (place.photoHint?.url) {
+      const photo: Photo = {
+        status: "real",
+        url: place.photoHint.url,
+        attribution: place.photoHint.attribution,
+        license: place.photoHint.license || "",
+        source: "amap",
+      };
+      return { ...place, photo };
+    }
     const photo = await resolvePhoto(place.tags);
     return { ...place, photo };
   });

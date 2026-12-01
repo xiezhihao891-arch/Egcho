@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   imageTagUrl,
   isAllowedPhotoUrl,
+  isAllowedAmapPhotoUrl,
   lonLatToTile,
   osmStaticMapUrl,
   osmTileSketch,
@@ -88,5 +89,20 @@ describe("lonLatToTile", () => {
     expect(t.y).toBe(28553);
     expect(t.fx).toBeGreaterThan(0);
     expect(t.fx).toBeLessThan(1);
+  });
+});
+
+
+describe("isAllowedAmapPhotoUrl", () => {
+  it("accepts official 高德 / Autonavi / AliCDN https hosts", () => {
+    expect(isAllowedAmapPhotoUrl("https://store.is.autonavi.com/photo/a.jpg")).toBe(true);
+    expect(isAllowedAmapPhotoUrl("https://aos-comment.amap.com/foo.jpg")).toBe(true);
+    expect(isAllowedAmapPhotoUrl("https://img.alicdn.com/imgextra/foo.jpg")).toBe(true);
+  });
+
+  it("rejects other hosts and http", () => {
+    expect(isAllowedAmapPhotoUrl("http://aos-comment.amap.com/foo.jpg")).toBe(false);
+    expect(isAllowedAmapPhotoUrl("https://upload.wikimedia.org/x.jpg")).toBe(false);
+    expect(isAllowedAmapPhotoUrl("https://example.com/x.jpg")).toBe(false);
   });
 });
