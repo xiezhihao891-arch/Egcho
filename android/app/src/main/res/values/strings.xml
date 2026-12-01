@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Egcho</string>
+    <string name="title_activity_main">Egcho</string>
+    <string name="package_name">app.egcho</string>
+    <string name="custom_url_scheme">app.egcho</string>
+</resources>
