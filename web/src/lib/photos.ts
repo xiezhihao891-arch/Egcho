@@ -1,3 +1,5 @@
+import { USER_AGENT, fetchWithTimeout } from "./http";
+
 /**
  * Resolve a *real* public photo for a place.
  * Never invent, generate, or use stock photos as if they were the venue.
@@ -26,7 +28,6 @@ const ALLOWED_HOST_SUFFIXES = [
 ];
 
 const IMAGE_EXT = /\.(jpe?g|png|webp|gif|tif|tiff)$/i;
-const USER_AGENT = "Egcho/0.1.0 (https://github.com/xiezhihao891-arch/Egcho)";
 
 export function isAllowedPhotoUrl(url: string): boolean {
   try {
@@ -101,12 +102,16 @@ export function wikidataIdFromTags(tags: Record<string, string>): string | null 
 }
 
 async function wikiFetch(url: string): Promise<unknown> {
-  const res = await fetch(url, {
-    headers: {
-      Accept: "application/json",
-      "User-Agent": USER_AGENT,
+  const res = await fetchWithTimeout(
+    url,
+    {
+      headers: {
+        Accept: "application/json",
+        "User-Agent": USER_AGENT,
+      },
     },
-  });
+    8000,
+  );
   if (!res.ok) throw new Error(`wiki ${res.status}`);
   return res.json();
 }
@@ -163,7 +168,8 @@ export async function resolveCommonsFile(title: string): Promise<RealPhoto | nul
   };
   const pages = data.query?.pages ? Object.values(data.query.pages) : [];
   const info = pages[0]?.imageinfo?.[0];
-  const candidates = [info?.thumburl, info?.url].filter((u): u is string => Boolean(u));
+  if (!info) return null;
+  const candidates = [info.thumburl, info.url].filter((u): u is string => Boolean(u));
   const imageUrl = candidates.find((u) => isAllowedPhotoUrl(u));
   if (!imageUrl) return null;
   if (info.mime && !info.mime.startsWith("image/")) return null;
@@ -275,8 +281,51 @@ export async function resolvePhoto(
   }
 }
 
+/** Web Mercator tile index plus fractional position inside the tile (0–1). */
+export function lonLatToTile(
+  lat: number,
+  lon: number,
+  z: number,
+): { x: number; y: number; fx: number; fy: number } {
+  const n = 2 ** z;
+  const wrapped = ((lon + 180) % 360 + 360) % 360; // 0–360
+  const x = (wrapped / 360) * n;
+  const latRad = (lat * Math.PI) / 180;
+  const y =
+    ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n;
+  return { x: Math.floor(x), y: Math.floor(y), fx: x - Math.floor(x), fy: y - Math.floor(y) };
+}
+
+export type TileSketch = {
+  urls: string[];
+  fx: number;
+  fy: number;
+  z: number;
+  attribution: string;
+};
+
+/**
+ * Location sketch tiles. Prefer tile.openstreetmap.de (GreatFire last reported
+ * it reachable from mainland China in May 2026; that measurement is stale).
+ * Official tile.openstreetmap.org is reported blocked in CN. Never treat these
+ * as a photo of the venue.
+ */
+export function osmTileSketch(lat: number, lon: number, z = 16): TileSketch {
+  const tile = lonLatToTile(lat, lon, z);
+  const path = `${z}/${tile.x}/${tile.y}.png`;
+  return {
+    urls: [
+      `https://tile.openstreetmap.de/${path}`,
+      `https://tile.openstreetmap.org/${path}`,
+    ],
+    fx: tile.fx,
+    fy: tile.fy,
+    z,
+    attribution: "位置示意来自 OpenStreetMap 瓦片，不是该地点的照片。",
+  };
+}
+
+/** @deprecated Use osmTileSketch so the client can fall through several hosts. */
 export function osmStaticMapUrl(lat: number, lon: number): string {
-  // Attributed OSM static snapshot used only as a location sketch, never as a venue photo.
-  const marker = `${lat},${lon}`;
-  return `https://staticmap.openstreetmap.de/staticmap.php?center=${marker}&zoom=16&size=640x360&maptype=mapnik&markers=${marker},ol-marker`;
+  return osmTileSketch(lat, lon).urls[0];
 }

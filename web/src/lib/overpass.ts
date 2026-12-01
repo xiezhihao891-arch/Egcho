@@ -1,4 +1,5 @@
 import { haversineMeters, isValidCoord, type Coord } from "./geo";
+import { USER_AGENT, fetchWithTimeout, isAbortError } from "./http";
 
 export type PlaceKind = "toilet" | "bar";
 
@@ -28,11 +29,27 @@ export type OverpassElement = {
 const TOILET_AMENITIES = new Set(["toilets"]);
 const BAR_AMENITIES = new Set(["bar", "pub"]);
 
+/** Prefer instances reported reachable from mainland China, then official/EU fallbacks. */
 export const OVERPASS_ENDPOINTS = [
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
   "https://overpass-api.de/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
 ];
+
+export const CN_FRIENDLY_OVERPASS = OVERPASS_ENDPOINTS[0];
+
+export function overpassSourceLabel(endpoint: string): string {
+  if (endpoint.includes("maps.mail.ru")) return "VK Maps Overpass（国内通常可访问）";
+  if (endpoint.includes("overpass-api.de")) return "Overpass（overpass-api.de）";
+  if (endpoint.includes("kumi.systems")) return "Overpass（kumi.systems）";
+  if (endpoint.includes("private.coffee")) return "Overpass（private.coffee）";
+  return "OpenStreetMap Overpass";
+}
+
+function timeoutForEndpoint(endpoint: string): number {
+  return endpoint.includes("maps.mail.ru") ? 20000 : 12000;
+}
 
 export const SEARCH_RADII_M = [1500, 3000, 5000];
 export const MAX_PER_KIND = 10;
@@ -151,25 +168,41 @@ export function buildOverpassQuery(origin: Coord, radiusM: number): string {
   ].join("\n");
 }
 
-const USER_AGENT = "Egcho/0.1.0 (https://github.com/xiezhihao891-arch/Egcho)";
-
 export async function postOverpass(
   endpoint: string,
   query: string,
 ): Promise<{ elements?: OverpassElement[] }> {
-  const res = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-      Accept: "application/json",
-      "User-Agent": USER_AGENT,
-    },
-    body: new URLSearchParams({ data: query }).toString(),
-  });
+  let res: Response;
+  try {
+    res = await fetchWithTimeout(
+      endpoint,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+          Accept: "application/json",
+          "User-Agent": USER_AGENT,
+        },
+        body: new URLSearchParams({ data: query }).toString(),
+      },
+      timeoutForEndpoint(endpoint),
+    );
+  } catch (err) {
+    if (isAbortError(err)) throw new Error("地图接口超时");
+    throw err;
+  }
   if (!res.ok) {
     throw new Error(`Overpass ${res.status}`);
   }
-  return (await res.json()) as { elements?: OverpassElement[] };
+  const text = await res.text();
+  if (text.trim().startsWith("<") || text.includes("502 Gateway")) {
+    throw new Error("地图接口暂时繁忙");
+  }
+  try {
+    return JSON.parse(text) as { elements?: OverpassElement[] };
+  } catch {
+    throw new Error("地图接口返回了无法解析的内容");
+  }
 }
 
 export async function fetchNearbyPlaces(
@@ -205,7 +238,9 @@ export async function fetchNearbyPlaces(
       continue;
     }
   }
-  const message =
-    lastError instanceof Error ? lastError.message : "无法连接到 OpenStreetMap";
-  throw new Error(message);
+  const detail =
+    lastError instanceof Error ? lastError.message : "无法连接到地图接口";
+  throw new Error(
+    `附近的地点暂时查不到（${detail}）。已经优先尝试国内通常可访问的 OpenStreetMap 接口，也试了国际备用。请稍后重试。`,
+  );
 }

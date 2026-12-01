@@ -6,10 +6,11 @@ import { requestGps } from "../lib/location";
 import {
   fetchNearbyPlaces,
   nearestByKind,
+  overpassSourceLabel,
   type OsmPlace,
 } from "../lib/overpass";
 import {
-  osmStaticMapUrl,
+  osmTileSketch,
   resolvePhoto,
   type Photo,
 } from "../lib/photos";
@@ -35,6 +36,7 @@ export function HomePage() {
   const [loadingPlaces, setLoadingPlaces] = useState(false);
   const [placesError, setPlacesError] = useState<string | null>(null);
   const [radiusM, setRadiusM] = useState<number | null>(null);
+  const [sourceLabel, setSourceLabel] = useState<string | null>(null);
   const [toilets, setToilets] = useState<PlaceCard[]>([]);
   const [bars, setBars] = useState<PlaceCard[]>([]);
   const [showManual, setShowManual] = useState(false);
@@ -52,6 +54,7 @@ export function HomePage() {
       const result = await fetchNearbyPlaces(coord);
       if (seq !== searchSeq.current) return;
       setRadiusM(result.radiusM);
+      setSourceLabel(overpassSourceLabel(result.endpoint));
       const split = nearestByKind(result.places);
       const toCards = (list: OsmPlace[]): PlaceCard[] =>
         list.map((p) => ({
@@ -107,10 +110,13 @@ export function HomePage() {
     void locate();
   }, [locate]);
 
+  const coord =
+    loc.status === "gps" || loc.status === "manual" ? loc.coord : null;
+
   async function onManualSearch() {
     setManualError(null);
     try {
-      const found = await searchPlace(manualQ);
+      const found = await searchPlace(manualQ, coord ?? undefined);
       if (found.length === 0) {
         setHits([]);
         setManualError("没有找到这个位置。换个地名再试试。");
@@ -128,9 +134,6 @@ export function HomePage() {
     setLoc({ status: "manual", coord: hit.coord, label: hit.name });
     await runSearch(hit.coord);
   }
-
-  const coord =
-    loc.status === "gps" || loc.status === "manual" ? loc.coord : null;
 
   return (
     <main>
@@ -191,7 +194,7 @@ export function HomePage() {
       {placesError ? (
         <div className="banner">
           <h2>附近地点没查到</h2>
-          <p>{placesError}。需要能访问 OpenStreetMap。可再试一次。</p>
+          <p>{placesError}</p>
           <div className="btn-row">
             {coord ? (
               <button className="btn" type="button" onClick={() => void runSearch(coord)}>
@@ -226,8 +229,9 @@ export function HomePage() {
             places={bars}
           />
           <p className="foot">
-            地点来自 OpenStreetMap，按直线距离由近到远排列。地图数据 © OpenStreetMap
-            contributors。没有实拍照片时，不会用生成图或图库照片充数。
+            地点来自 OpenStreetMap，按直线距离由近到远排列。
+            {sourceLabel ? `本次经 ${sourceLabel} 查询。` : ""}
+            地图数据 © OpenStreetMap contributors。实拍照片目前主要来自维基媒体，在大陆可能打不开；没有实拍时会标明，不会用生成图或图库冒充。
             {radiusM ? ` 本次检索范围约 ${radiusM >= 1000 ? `${radiusM / 1000} km` : `${radiusM} m`}。` : ""}
           </p>
         </>
@@ -355,16 +359,32 @@ function Card({ place }: { place: PlaceCard }) {
 }
 
 function Placeholder({ place }: { place: OsmPlace }) {
-  const sketch = osmStaticMapUrl(place.lat, place.lon);
-  const [showSketch, setShowSketch] = useState(true);
+  const sketch = osmTileSketch(place.lat, place.lon);
+  const [index, setIndex] = useState(0);
+  const url = sketch.urls[index];
+  const showSketch = Boolean(url);
   return (
-    <div className="media-ph" style={showSketch ? { padding: 0, position: "relative" } : undefined}>
-      {showSketch ? (
-        <img
-          src={sketch}
-          alt={`${place.name} 附近的 OpenStreetMap 位置示意，不是该地点的实拍照片`}
-          onError={() => setShowSketch(false)}
-        />
+    <div className="media-ph" style={showSketch ? { padding: 0, position: "relative", overflow: "hidden" } : undefined}>
+      {url ? (
+        <>
+          <img
+            className="map-tile"
+            src={url}
+            alt={`${place.name} 附近的 OpenStreetMap 位置示意，不是该地点的实拍照片`}
+            style={{
+              position: "absolute",
+              left: `${50 - sketch.fx * 100}%`,
+              top: `${50 - sketch.fy * 100}%`,
+              width: "140%",
+              height: "140%",
+              maxWidth: "none",
+              objectFit: "cover",
+              transform: "translate(-50%, -50%)",
+            }}
+            onError={() => setIndex((i) => i + 1)}
+          />
+          <div className="map-pin" aria-hidden="true" />
+        </>
       ) : null}
       <div
         className="ph-label"
@@ -378,12 +398,15 @@ function Placeholder({ place }: { place: OsmPlace }) {
                 background: "rgba(243,240,234,0.94)",
                 borderRadius: 8,
                 padding: "8px 10px",
+                zIndex: 1,
               }
             : undefined
         }
       >
         <div>没有实拍照片</div>
-        <div className="ph-sub">位置示意来自 OpenStreetMap，不是该地点的照片。{place.lat.toFixed(5)}, {place.lon.toFixed(5)}</div>
+        <div className="ph-sub">
+          {sketch.attribution} {place.lat.toFixed(5)}, {place.lon.toFixed(5)}
+        </div>
       </div>
     </div>
   );

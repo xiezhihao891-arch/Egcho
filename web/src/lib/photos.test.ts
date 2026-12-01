@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   imageTagUrl,
   isAllowedPhotoUrl,
+  lonLatToTile,
+  osmStaticMapUrl,
+  osmTileSketch,
   wikidataIdFromTags,
   wikimediaTitleFromTags,
   wikipediaRefFromTags,
@@ -64,5 +67,26 @@ describe("wikimedia and wikipedia refs", () => {
     expect(wikipediaRefFromTags({})).toBeNull();
     expect(wikidataIdFromTags({ wikidata: "Q42" })).toBe("Q42");
     expect(wikidataIdFromTags({ wikidata: "not-an-id" })).toBeNull();
+  });
+});
+
+describe("osmTileSketch", () => {
+  it("prefers tile.openstreetmap.de over the often-blocked .org and never uses a fake venue photo host", () => {
+    const sketch = osmTileSketch(22.5431, 114.0579, 16);
+    expect(sketch.urls[0].startsWith("https://tile.openstreetmap.de/16/")).toBe(true);
+    expect(sketch.urls[0].endsWith(".png")).toBe(true);
+    expect(sketch.urls.some((u) => u.includes("tile.openstreetmap.org"))).toBe(true);
+    expect(osmStaticMapUrl(22.5431, 114.0579)).toBe(sketch.urls[0]);
+    expect(sketch.urls.some((u) => u.includes("picsum") || u.includes("unsplash"))).toBe(false);
+  });
+});
+
+describe("lonLatToTile", () => {
+  it("matches a known Shenzhen tile at z=16", () => {
+    const t = lonLatToTile(22.5431, 114.0579, 16);
+    expect(t.x).toBe(53531);
+    expect(t.y).toBe(28553);
+    expect(t.fx).toBeGreaterThan(0);
+    expect(t.fx).toBeLessThan(1);
   });
 });

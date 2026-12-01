@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  OVERPASS_ENDPOINTS,
   buildOverpassQuery,
   classifyAmenity,
   displayName,
   nearestByKind,
+  overpassSourceLabel,
   parseOverpassElements,
   type OverpassElement,
 } from "./overpass";
@@ -112,5 +114,15 @@ describe("buildOverpassQuery", () => {
     expect(q).toContain('node["amenity"="bar"]');
     expect(q).toContain('node["amenity"="pub"]');
     expect(q).toContain("out center tags;");
+  });
+});
+
+describe("OVERPASS_ENDPOINTS", () => {
+  it("puts the China-reachable VK Maps instance first, and keeps official Overpass as fallback", () => {
+    expect(OVERPASS_ENDPOINTS[0]).toBe(
+      "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    );
+    expect(OVERPASS_ENDPOINTS).toContain("https://overpass-api.de/api/interpreter");
+    expect(overpassSourceLabel(OVERPASS_ENDPOINTS[0])).toContain("VK Maps");
   });
 });
