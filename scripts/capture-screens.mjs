@@ -121,7 +121,7 @@ window.fetch = async (input, init) => {
 
 navigator.geolocation.getCurrentPosition = (ok) => {
   ok({
-    coords: { latitude: 31.2304, longitude: 121.4737, accuracy: 18, altitude: null, altitudeAccuracy: null, heading: null, speed: null },
+    coords: { latitude: 51.5074, longitude: -0.1278, accuracy: 18, altitude: null, altitudeAccuracy: null, heading: null, speed: null },
     timestamp: Date.now(),
   });
 };
@@ -217,6 +217,16 @@ async function main() {
     await page.screenshot({ path: path.join(OUT, "screen-home-full.png"), fullPage: true, type: "png" });
   });
 
+  await page.goto(url + "#/help", { waitUntil: "networkidle0" });
+  await page.waitForSelector(".help-page, .hero", { timeout: 15000 });
+  await new Promise((r) => setTimeout(r, 800));
+  const lost = await page.$("button.situation-btn");
+  if (lost) {
+    await lost.click();
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  await page.screenshot({ path: path.join(OUT, "screen-help.png"), type: "png" });
+
   await page.goto(url + "#/settings", { waitUntil: "networkidle0" });
   await page.waitForSelector("form", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 300));
@@ -224,7 +234,7 @@ async function main() {
 
   await browser.close();
   server.close();
-  console.log("wrote docs/screen-home.png, docs/screen-home-full.png, docs/screen-settings.png");
+  console.log("wrote docs/screen-home.png, docs/screen-home-full.png, docs/screen-help.png, docs/screen-settings.png");
 }
 
 main().catch((err) => {

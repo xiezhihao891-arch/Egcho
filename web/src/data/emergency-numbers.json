@@ -1,0 +1,4151 @@
+{
+  "source": "Android Open Source Project emergency number database (eccdata.txt)",
+  "sourceUrl": "https://android.googlesource.com/platform/packages/services/Telephony/+/refs/heads/main/ecc/input/eccdata.txt",
+  "license": "Apache-2.0",
+  "retrieved": "2026-12-02",
+  "countries": {
+    "AD": {
+      "numbers": [
+        {
+          "number": "110",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "116",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "AE": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "998",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "997",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "AF": {
+      "numbers": [
+        {
+          "number": "119",
+          "types": [
+            "police",
+            "fire"
+          ]
+        },
+        {
+          "number": "020112",
+          "types": [
+            "ambulance"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "AG": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "AI": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "AL": {
+      "numbers": [
+        {
+          "number": "129",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "127",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "128",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "AM": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "AO": {
+      "numbers": [
+        {
+          "number": "113",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "112",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "115",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "AR": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "100",
+          "types": [
+            "fire"
+          ]
+        },
+        {
+          "number": "101",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "107",
+          "types": [
+            "ambulance"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "AS": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "AT": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "122",
+          "types": [
+            "fire"
+          ]
+        },
+        {
+          "number": "133",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "144",
+          "types": [
+            "ambulance"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "AU": {
+      "numbers": [
+        {
+          "number": "000",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "AW": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "AZ": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "BA": {
+      "numbers": [
+        {
+          "number": "122",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "124",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "123",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "BB": {
+      "numbers": [
+        {
+          "number": "211",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "511",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "311",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "BD": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "BE": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "100",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "BF": {
+      "numbers": [
+        {
+          "number": "17",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "18",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "BG": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "BH": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "BI": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "BJ": {
+      "numbers": [
+        {
+          "number": "117",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "BM": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "BN": {
+      "numbers": [
+        {
+          "number": "993",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "991",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "995",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "BO": {
+      "numbers": [
+        {
+          "number": "110",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "119",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "BR": {
+      "numbers": [
+        {
+          "number": "190",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "192",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "193",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "BS": {
+      "numbers": [
+        {
+          "number": "919",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "BT": {
+      "numbers": [
+        {
+          "number": "113",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "112",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "110",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "BW": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "997",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "998",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "BY": {
+      "numbers": [
+        {
+          "number": "102",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "103",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "101",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "BZ": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "CA": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "CD": {
+      "numbers": [
+        {
+          "number": "118",
+          "types": [
+            "police"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "CF": {
+      "numbers": [
+        {
+          "number": "117",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "CG": {
+      "numbers": [
+        {
+          "number": "118",
+          "types": [
+            "police"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "CH": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "117",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "144",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "CI": {
+      "numbers": [
+        {
+          "number": "170",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "185",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "180",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "CK": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "CL": {
+      "numbers": [
+        {
+          "number": "133",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "131",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "132",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "CM": {
+      "numbers": [
+        {
+          "number": "117",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "119",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "CN": {
+      "numbers": [
+        {
+          "number": "110",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "120",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "119",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "CO": {
+      "numbers": [
+        {
+          "number": "123",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "CR": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "CU": {
+      "numbers": [
+        {
+          "number": "106",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "104",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "105",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "CV": {
+      "numbers": [
+        {
+          "number": "132",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "130",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "131",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "CY": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "CZ": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "DE": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "DJ": {
+      "numbers": [
+        {
+          "number": "17",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "18",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "DK": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "DM": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "DO": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "DZ": {
+      "numbers": [
+        {
+          "number": "1548",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "EC": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "115",
+          "types": [
+            "police"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "EE": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "EG": {
+      "numbers": [
+        {
+          "number": "122",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "123",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "180",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "ER": {
+      "numbers": [
+        {
+          "number": "127799",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "202914",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "202099",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "ES": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "085",
+          "types": [
+            "fire"
+          ]
+        },
+        {
+          "number": "080",
+          "types": [
+            "fire"
+          ]
+        },
+        {
+          "number": "091",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "092",
+          "types": [
+            "police"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "ET": {
+      "numbers": [
+        {
+          "number": "991",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "FI": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "FJ": {
+      "numbers": [
+        {
+          "number": "917",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "911",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "FK": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "FM": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "FO": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "FR": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "15",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "17",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "18",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "GA": {
+      "numbers": [
+        {
+          "number": "177",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "GB": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "GD": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "GE": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "GF": {
+      "numbers": [
+        {
+          "number": "17",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "15",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "18",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "GH": {
+      "numbers": [
+        {
+          "number": "191",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "193",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "192",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "GI": {
+      "numbers": [
+        {
+          "number": "199",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "190",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "GL": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "GM": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "116",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "GN": {
+      "numbers": [
+        {
+          "number": "122",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "442020",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "1717",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "GP": {
+      "numbers": [
+        {
+          "number": "17",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "15",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "18",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "GQ": {
+      "numbers": [
+        {
+          "number": "113",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "115",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "GR": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "GT": {
+      "numbers": [
+        {
+          "number": "120",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "123",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "GU": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "GW": {
+      "numbers": [
+        {
+          "number": "117",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "113",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "GY": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "913",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "912",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "HK": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "HN": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "HR": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "HT": {
+      "numbers": [
+        {
+          "number": "114",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "116",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "115",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "HU": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "ID": {
+      "numbers": [
+        {
+          "number": "110",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "113",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "IE": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "IL": {
+      "numbers": [
+        {
+          "number": "100",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "101",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "102",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "IN": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "108",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "100",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "IO": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "IQ": {
+      "numbers": [
+        {
+          "number": "130",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "IR": {
+      "numbers": [
+        {
+          "number": "110",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "115",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "125",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "IS": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "IT": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "113",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "115",
+          "types": [
+            "fire"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "ambulance"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "JM": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "JO": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "JP": {
+      "numbers": [
+        {
+          "number": "110",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "119",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "KE": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "KG": {
+      "numbers": [
+        {
+          "number": "102",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "103",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "101",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "KH": {
+      "numbers": [
+        {
+          "number": "117",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "119",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "KI": {
+      "numbers": [
+        {
+          "number": "192",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "194",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "193",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "KM": {
+      "numbers": [
+        {
+          "number": "17",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "18",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "KN": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "number": "333",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "KP": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "KR": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "119",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "KW": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "KY": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "KZ": {
+      "numbers": [
+        {
+          "number": "102",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "103",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "101",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "LA": {
+      "numbers": [
+        {
+          "number": "1191",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "1195",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "1190",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "LB": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "LC": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "911",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "LI": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "LK": {
+      "numbers": [
+        {
+          "number": "119",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "110",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "LR": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "LS": {
+      "numbers": [
+        {
+          "number": "123",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "121",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "122",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "LT": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "LU": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "LV": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "LY": {
+      "numbers": [
+        {
+          "number": "1515",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "MA": {
+      "numbers": [
+        {
+          "number": "190",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "150",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "MC": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "MD": {
+      "numbers": [
+        {
+          "number": "902",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "903",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "901",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "ME": {
+      "numbers": [
+        {
+          "number": "122",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "124",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "123",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "MG": {
+      "numbers": [
+        {
+          "number": "117",
+          "types": [
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "MH": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "MK": {
+      "numbers": [
+        {
+          "number": "192",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "194",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "193",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "ML": {
+      "numbers": [
+        {
+          "number": "17",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "15",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "18",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "MM": {
+      "numbers": [
+        {
+          "number": "199",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "192",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "191",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "MN": {
+      "numbers": [
+        {
+          "number": "102",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "103",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "101",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "MO": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "MP": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "MR": {
+      "numbers": [
+        {
+          "number": "117",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "MS": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "6644912802",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "911",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "MT": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "MU": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "114",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "115",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "MV": {
+      "numbers": [
+        {
+          "number": "119",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "102",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "MW": {
+      "numbers": [
+        {
+          "number": "997",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "998",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "999",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "MX": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "MY": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "MZ": {
+      "numbers": [
+        {
+          "number": "119",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "117",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "198",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "NA": {
+      "numbers": [
+        {
+          "number": "10111",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "211111",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "NC": {
+      "numbers": [
+        {
+          "number": "17",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "15",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "18",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "NE": {
+      "numbers": [
+        {
+          "number": "17",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "15",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "18",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "NG": {
+      "numbers": [
+        {
+          "number": "199",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "NI": {
+      "numbers": [
+        {
+          "number": "118",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "128",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "115",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "NL": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "NO": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "113",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "110",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "NP": {
+      "numbers": [
+        {
+          "number": "100",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "102",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "101",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "NR": {
+      "numbers": [
+        {
+          "number": "110",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "111",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "112",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "NU": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "NZ": {
+      "numbers": [
+        {
+          "number": "111",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "OM": {
+      "numbers": [
+        {
+          "number": "9999",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "PA": {
+      "numbers": [
+        {
+          "number": "104",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "911",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "PE": {
+      "numbers": [
+        {
+          "number": "105",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "110",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "116",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "PF": {
+      "numbers": [
+        {
+          "number": "17",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "15",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "18",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "PG": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "111",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "110",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "PH": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "PK": {
+      "numbers": [
+        {
+          "number": "15",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "115",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "16",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "PL": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "PM": {
+      "numbers": [
+        {
+          "number": "17",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "15",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "18",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "PR": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "PS": {
+      "numbers": [
+        {
+          "number": "100",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "101",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "102",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "PT": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "PW": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "PY": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "QA": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "RE": {
+      "numbers": [
+        {
+          "number": "17",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "15",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "18",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "RO": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "RS": {
+      "numbers": [
+        {
+          "number": "192",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "194",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "193",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "RU": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "101",
+          "types": [
+            "fire"
+          ]
+        },
+        {
+          "number": "102",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "103",
+          "types": [
+            "ambulance"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "RW": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "number": "111",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "SA": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "997",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "998",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "SB": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "911",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "988",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "SC": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "SD": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "fire"
+          ]
+        },
+        {
+          "number": "333",
+          "types": [
+            "ambulance"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "SE": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "SG": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "995",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "SH": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "fire"
+          ]
+        },
+        {
+          "number": "911",
+          "types": [
+            "ambulance"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "SI": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "SK": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "SL": {
+      "numbers": [
+        {
+          "number": "019",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "999",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "SM": {
+      "numbers": [
+        {
+          "number": "113",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "115",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "SN": {
+      "numbers": [
+        {
+          "number": "17",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "15",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "18",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "SO": {
+      "numbers": [
+        {
+          "number": "888",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "SR": {
+      "numbers": [
+        {
+          "number": "115",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "SS": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "ST": {
+      "numbers": [
+        {
+          "number": "222222",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "221222",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "112",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "SV": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "number": "913",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "SY": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "110",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "113",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "SZ": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "911",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "933",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "TC": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "TD": {
+      "numbers": [
+        {
+          "number": "17",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "18",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "TG": {
+      "numbers": [
+        {
+          "number": "117",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "TH": {
+      "numbers": [
+        {
+          "number": "191",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "1669",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "199",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "TJ": {
+      "numbers": [
+        {
+          "number": "102",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "103",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "101",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "TK": {
+      "numbers": [
+        {
+          "number": "111",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "TL": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "110",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "3312210",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "TM": {
+      "numbers": [
+        {
+          "number": "002",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "003",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "001",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "TN": {
+      "numbers": [
+        {
+          "number": "197",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "190",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "198",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "TO": {
+      "numbers": [
+        {
+          "number": "922",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "933",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "999",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "TR": {
+      "numbers": [
+        {
+          "number": "155",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "112",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "110",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "TT": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "990",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "TV": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "TW": {
+      "numbers": [
+        {
+          "number": "110",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "119",
+          "types": [
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "TZ": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "UA": {
+      "numbers": [
+        {
+          "number": "102",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "103",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "101",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "UG": {
+      "numbers": [
+        {
+          "number": "999",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "US": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "UY": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        },
+        {
+          "number": "104",
+          "types": [
+            "fire"
+          ]
+        },
+        {
+          "number": "105",
+          "types": [
+            "ambulance"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "UZ": {
+      "numbers": [
+        {
+          "number": "102",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "103",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "101",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "VA": {
+      "numbers": [
+        {
+          "number": "113",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "118",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "115",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "VC": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "VE": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "VG": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "VI": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "VN": {
+      "numbers": [
+        {
+          "number": "113",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "115",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "114",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "VU": {
+      "numbers": [
+        {
+          "number": "111",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "112",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "113",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "WF": {
+      "numbers": [
+        {
+          "number": "17",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "15",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "18",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "WS": {
+      "numbers": [
+        {
+          "number": "911",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "911"
+    },
+    "XK": {
+      "numbers": [
+        {
+          "number": "192",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "194",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "193",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "YE": {
+      "numbers": [
+        {
+          "number": "199",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "ZA": {
+      "numbers": [
+        {
+          "number": "112",
+          "types": [
+            "police",
+            "ambulance",
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "ZM": {
+      "numbers": [
+        {
+          "number": "991",
+          "types": [
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "number": "993",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    },
+    "ZW": {
+      "numbers": [
+        {
+          "number": "995",
+          "types": [
+            "police"
+          ]
+        },
+        {
+          "number": "999",
+          "types": [
+            "ambulance"
+          ]
+        },
+        {
+          "number": "993",
+          "types": [
+            "fire"
+          ]
+        }
+      ],
+      "fallback": "112"
+    }
+  }
+}

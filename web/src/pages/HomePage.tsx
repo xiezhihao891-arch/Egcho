@@ -149,13 +149,16 @@ export function HomePage() {
             {loc.status === "locating" ? "定位中" : "重新定位"}
           </button>
         </div>
-        {!ready ? (
-          <div className="btn-row">
+        <div className="btn-row">
+          <Link to="/help" className="btn btn-accent" style={{ textDecoration: "none" }}>
+            出国求助
+          </Link>
+          {!ready ? (
             <Link to="/settings" className="btn btn-ghost" style={{ textDecoration: "none" }}>
               填写 AI 以写出特别的点
             </Link>
-          </div>
-        ) : null}
+          ) : null}
+        </div>
       </section>
 
       {showManual ? (

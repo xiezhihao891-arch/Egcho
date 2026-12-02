@@ -128,7 +128,7 @@ export async function searchPlace(
   if (errors.some((e) => e.includes("没有结果"))) {
     return [];
   }
-  throw new Error("地名搜索失败。已优先尝试国内可访问的接口，也试了国际备用。");
+  throw new Error("地名搜索失败。可稍后再试，或改用手输位置。");
 }
 
 export async function reverseGeocode(coord: Coord): Promise<string | null> {
@@ -137,6 +137,68 @@ export async function reverseGeocode(coord: Coord): Promise<string | null> {
       const data = await getJson(endpoint.reverse(coord), endpoint.timeoutMs);
       const label = parseReverseLabel(data);
       if (label) return label;
+    } catch {
+      // try the next endpoint
+    }
+  }
+  return null;
+}
+
+export type ReversePlace = {
+  label: string | null;
+  countryIso: string | null;
+  countryName: string | null;
+  city: string | null;
+};
+
+type NominatimReverse = NominatimHit & {
+  error?: string;
+  address?: {
+    country_code?: string;
+    country?: string;
+    city?: string;
+    town?: string;
+    village?: string;
+    municipality?: string;
+    suburb?: string;
+    neighbourhood?: string;
+    county?: string;
+    state?: string;
+  };
+};
+
+export function parseReversePlace(data: unknown): ReversePlace | null {
+  if (!data || typeof data !== "object") return null;
+  const row = data as NominatimReverse;
+  if (row.error) return null;
+  const address = row.address;
+  const countryIso = address?.country_code
+    ? address.country_code.toUpperCase()
+    : null;
+  const city =
+    address?.city ||
+    address?.town ||
+    address?.village ||
+    address?.municipality ||
+    address?.suburb ||
+    address?.county ||
+    null;
+  const label = row.name || row.display_name || city || address?.country || null;
+  if (!label && !countryIso) return null;
+  return {
+    label,
+    countryIso,
+    countryName: address?.country || null,
+    city,
+  };
+}
+
+export async function reverseGeocodePlace(coord: Coord): Promise<ReversePlace | null> {
+  for (const endpoint of GEOCODE_ENDPOINTS) {
+    try {
+      const data = await getJson(endpoint.reverse(coord), endpoint.timeoutMs);
+      const place = parseReversePlace(data);
+      if (place) return place;
     } catch {
       // try the next endpoint
     }

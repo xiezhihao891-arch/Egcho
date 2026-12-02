@@ -50,7 +50,7 @@ export function SettingsPage() {
     <main className="form-page">
       <h1>连接你的 AI</h1>
       <p className="lede">
-        查找附近的厕所和酒吧不需要地图 Key，直接用定位即可。若要给每个地点写「特别的点」，再填写一个
+        查找附近的厕所和酒吧、查看内置求助情况和官方报警号码，都不需要地图 Key。若要给每个地点写「特别的点」，或为列表以外的求助情况起草当地话术，再填写一个
         OpenAI 兼容接口。密钥只存在这台设备上，不会上传到 Egcho 的服务器——我们也不运行这样的服务器。
       </p>
       <form className="form" onSubmit={onSubmit}>
@@ -125,7 +125,7 @@ export function SettingsPage() {
         <strong>关于隐私。</strong>
         定位和密钥留在这台设备上。查找附近会向 OpenStreetMap 的 Overpass
         接口发送你附近的坐标；手输位置和地名反查会发到官方 Nominatim。照片只在该地点自带公开实拍链接时才显示。「怎么走」会打开
-        Google 地图或系统地图。特别的点由你填写的模型根据这些已核实资料来写。
+        Google 地图或系统地图。求助页会用定位大致判断国家，号码来自应用内官方对照表；只有你主动描述自定义情况时，才会把国家和大致地区发给你填写的模型以起草话术。特别的点由你填写的模型根据已核实资料来写。
       </div>
     </main>
   );

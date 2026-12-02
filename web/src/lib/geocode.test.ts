@@ -3,6 +3,7 @@ import {
   GEOCODE_ENDPOINTS,
   parseNominatimHits,
   parseReverseLabel,
+  parseReversePlace,
 } from "./geocode";
 
 describe("GEOCODE_ENDPOINTS", () => {
@@ -60,5 +61,17 @@ describe("parseReverseLabel", () => {
     ).toBe("福中社区");
     expect(parseReverseLabel({ error: "Unable to geocode" })).toBeNull();
     expect(parseReverseLabel(null)).toBeNull();
+  });
+});
+
+describe("parseReversePlace", () => {
+  it("reads country code and city from Nominatim address details", () => {
+    const place = parseReversePlace({
+      name: "Shibuya",
+      display_name: "Shibuya, Tokyo, Japan",
+      address: { country_code: "jp", country: "Japan", city: "Tokyo" },
+    });
+    expect(place?.countryIso).toBe("JP");
+    expect(place?.city).toBe("Tokyo");
   });
 });

@@ -1,4 +1,4 @@
-export const APP_VERSION = "0.4.0";
+export const APP_VERSION = "0.5.0";
 export const USER_AGENT = `Egcho/${APP_VERSION} (https://github.com/xiezhihao891-arch/Egcho)`;
 
 export async function fetchWithTimeout(
