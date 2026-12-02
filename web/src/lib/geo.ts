@@ -54,3 +54,27 @@ export function mapsGeoUri(coord: Coord, name: string): string {
 export function osmMapUrl(coord: Coord): string {
   return `https://www.openstreetmap.org/?mlat=${coord.lat}&mlon=${coord.lon}#map=18/${coord.lat}/${coord.lon}`;
 }
+
+/** Walking directions in Google Maps using WGS-84 coordinates. */
+export function googleMapsDirectionsUrl(coord: Coord, name: string): string {
+  const destination = name.trim()
+    ? `${encodeURIComponent(name)}@${coord.lat},${coord.lon}`
+    : `${coord.lat},${coord.lon}`;
+  return `https://www.google.com/maps/dir/?api=1&destination=${destination}&travelmode=walking`;
+}
+
+export function googleMapsPlaceUrl(coord: Coord, name: string): string {
+  const query = name.trim()
+    ? `${name} ${coord.lat},${coord.lon}`
+    : `${coord.lat},${coord.lon}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+export function appleMapsDirectionsUrl(coord: Coord, name: string): string {
+  const params = new URLSearchParams({
+    daddr: `${coord.lat},${coord.lon}`,
+    dirflg: "w",
+  });
+  if (name.trim()) params.set("q", name);
+  return `https://maps.apple.com/?${params.toString()}`;
+}

@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  appleMapsDirectionsUrl,
   formatDistance,
+  googleMapsDirectionsUrl,
+  googleMapsPlaceUrl,
   haversineMeters,
   isValidCoord,
   mapsGeoUri,
+  osmMapUrl,
   sortByDistance,
 } from "./geo";
 
@@ -56,5 +60,21 @@ describe("mapsGeoUri", () => {
     const uri = mapsGeoUri({ lat: 31.23, lon: 121.47 }, "测试酒吧");
     expect(uri.startsWith("geo:31.23,121.47?q=")).toBe(true);
     expect(uri).toContain(encodeURIComponent("31.23,121.47(测试酒吧)"));
+  });
+});
+
+describe("international map links", () => {
+  const coord = { lat: 51.5074, lon: -0.1278 };
+  it("builds Google, Apple and OSM links in WGS-84, never Amap or Tencent", () => {
+    const dir = googleMapsDirectionsUrl(coord, "Public Toilet");
+    expect(dir.startsWith("https://www.google.com/maps/dir/?")).toBe(true);
+    expect(dir).toContain("51.5074,-0.1278");
+    expect(dir).toContain("travelmode=walking");
+    expect(googleMapsPlaceUrl(coord, "Public Toilet")).toContain("google.com/maps/search");
+    expect(appleMapsDirectionsUrl(coord, "Public Toilet")).toContain("maps.apple.com");
+    expect(appleMapsDirectionsUrl(coord, "Public Toilet")).toContain("51.5074%2C-0.1278");
+    expect(osmMapUrl(coord)).toContain("openstreetmap.org");
+    const all = [dir, googleMapsPlaceUrl(coord, "x"), appleMapsDirectionsUrl(coord, "x"), osmMapUrl(coord), mapsGeoUri(coord, "x")].join("\n");
+    expect(all).not.toMatch(/amap|autonavi|qq\.com|tencent|uri\.amap/i);
   });
 });

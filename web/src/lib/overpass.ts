@@ -3,29 +3,20 @@ import { USER_AGENT, fetchWithTimeout, isAbortError } from "./http";
 
 export type PlaceKind = "toilet" | "bar";
 
-export type PlaceSource = "amap" | "openstreetmap";
-
-export type PlacePhotoHint = {
-  url: string;
-  attribution: string;
-  license?: string;
-};
+export type PlaceSource = "openstreetmap";
 
 export type OsmPlace = {
   id: string;
-  osmType?: "node" | "way" | "relation";
-  osmId?: number;
+  osmType: "node" | "way" | "relation";
+  osmId: number;
   kind: PlaceKind;
   name: string;
   named: boolean;
   lat: number;
   lon: number;
-  gcjLat?: number;
-  gcjLon?: number;
   distanceMeters: number;
   tags: Record<string, string>;
   source: PlaceSource;
-  photoHint?: PlacePhotoHint;
 };
 
 export type OverpassElement = {
@@ -38,28 +29,24 @@ export type OverpassElement = {
 };
 
 const TOILET_AMENITIES = new Set(["toilets"]);
-const BAR_AMENITIES = new Set(["bar", "pub"]);
+const BAR_AMENITIES = new Set(["bar", "pub", "biergarten"]);
 
-/** Prefer instances reported reachable from mainland China, then official/EU fallbacks. */
+/** Public Overpass instances. Official first, then other public mirrors if one is slow or down. */
 export const OVERPASS_ENDPOINTS = [
-  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
   "https://overpass-api.de/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
 ];
 
-export const CN_FRIENDLY_OVERPASS = OVERPASS_ENDPOINTS[0];
-
 export function overpassSourceLabel(endpoint: string): string {
-  if (endpoint.includes("maps.mail.ru")) return "VK Maps Overpass（国内通常可访问）";
   if (endpoint.includes("overpass-api.de")) return "Overpass（overpass-api.de）";
   if (endpoint.includes("kumi.systems")) return "Overpass（kumi.systems）";
   if (endpoint.includes("private.coffee")) return "Overpass（private.coffee）";
   return "OpenStreetMap Overpass";
 }
 
-function timeoutForEndpoint(endpoint: string): number {
-  return endpoint.includes("maps.mail.ru") ? 20000 : 12000;
+function timeoutForEndpoint(_endpoint: string): number {
+  return 20000;
 }
 
 export const SEARCH_RADII_M = [1500, 3000, 5000];
@@ -81,9 +68,9 @@ export function displayName(
 ): { name: string; named: boolean } {
   const raw =
     tags.name?.trim() ||
+    tags["name:en"]?.trim() ||
     tags["name:zh"]?.trim() ||
     tags["name:zh-Hans"]?.trim() ||
-    tags["name:en"]?.trim() ||
     tags["name:zh-Hant"]?.trim() ||
     "";
   if (raw) return { name: raw, named: true };
@@ -174,6 +161,8 @@ export function buildOverpassQuery(origin: Coord, radiusM: number): string {
     `  way["amenity"="bar"](around:${r},${lat},${lon});`,
     `  node["amenity"="pub"](around:${r},${lat},${lon});`,
     `  way["amenity"="pub"](around:${r},${lat},${lon});`,
+    `  node["amenity"="biergarten"](around:${r},${lat},${lon});`,
+    `  way["amenity"="biergarten"](around:${r},${lat},${lon});`,
     ");",
     "out center tags;",
   ].join("\n");

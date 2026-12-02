@@ -10,7 +10,7 @@ export type RealPhoto = {
   url: string;
   attribution: string;
   license: string;
-  source: "wikimedia" | "wikipedia" | "osm-image" | "amap";
+  source: "wikimedia" | "wikipedia" | "osm-image";
 };
 
 export type NoPhoto = {
@@ -35,26 +35,6 @@ export function isAllowedPhotoUrl(url: string): boolean {
     if (parsed.protocol !== "https:") return false;
     const host = parsed.hostname.toLowerCase();
     return ALLOWED_HOST_SUFFIXES.some(
-      (suffix) => host === suffix || host.endsWith(`.${suffix}`),
-    );
-  } catch {
-    return false;
-  }
-}
-
-const AMAP_PHOTO_HOST_SUFFIXES = [
-  "amap.com",
-  "autonavi.com",
-  "alicdn.com",
-];
-
-/** Official 高德 POI photo hosts only. Call only with a URL returned on that POI. */
-export function isAllowedAmapPhotoUrl(url: string): boolean {
-  try {
-    const parsed = new URL(url);
-    if (parsed.protocol !== "https:") return false;
-    const host = parsed.hostname.toLowerCase();
-    return AMAP_PHOTO_HOST_SUFFIXES.some(
       (suffix) => host === suffix || host.endsWith(`.${suffix}`),
     );
   } catch {
@@ -325,18 +305,16 @@ export type TileSketch = {
 };
 
 /**
- * Location sketch tiles. Prefer tile.openstreetmap.de (GreatFire last reported
- * it reachable from mainland China in May 2026; that measurement is stale).
- * Official tile.openstreetmap.org is reported blocked in CN. Never treat these
- * as a photo of the venue.
+ * Location sketch tiles from official OSM tile servers.
+ * Never treat these as a photo of the venue.
  */
 export function osmTileSketch(lat: number, lon: number, z = 16): TileSketch {
   const tile = lonLatToTile(lat, lon, z);
   const path = `${z}/${tile.x}/${tile.y}.png`;
   return {
     urls: [
-      `https://tile.openstreetmap.de/${path}`,
       `https://tile.openstreetmap.org/${path}`,
+      `https://tile.openstreetmap.de/${path}`,
     ],
     fx: tile.fx,
     fy: tile.fy,

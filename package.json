@@ -1,6 +1,6 @@
 {
   "name": "egcho",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Egcho — 定位附近最近的公共厕所和酒吧，并根据公开资料写出每处的特别的点（自带 API key）",
   "type": "module",

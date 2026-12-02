@@ -6,25 +6,23 @@ import {
 } from "./geocode";
 
 describe("GEOCODE_ENDPOINTS", () => {
-  it("tries the China-hosted Nominatim-compatible API before openstreetmap.org", () => {
-    expect(GEOCODE_ENDPOINTS[0].id).toBe("mirror-earth");
-    expect(GEOCODE_ENDPOINTS[0].cnFriendly).toBe(true);
-    expect(GEOCODE_ENDPOINTS[0].reverse({ lat: 22.54, lon: 114.05 })).toContain(
-      "api.mirror-earth.com/nominatim/reverse",
+  it("uses official Nominatim and does not call Amap, Tencent, or China-only mirrors", () => {
+    expect(GEOCODE_ENDPOINTS[0].id).toBe("nominatim-osm");
+    const reverse = GEOCODE_ENDPOINTS[0].reverse({ lat: 51.5074, lon: -0.1278 });
+    expect(reverse).toContain("nominatim.openstreetmap.org/reverse");
+    expect(GEOCODE_ENDPOINTS[0].search("Covent Garden")).toContain(
+      "nominatim.openstreetmap.org/search",
     );
-    expect(GEOCODE_ENDPOINTS[0].search("福田")).toContain(
-      "api.mirror-earth.com/nominatim/search",
+    const joined = GEOCODE_ENDPOINTS.map((e) => e.search("x") + e.reverse({ lat: 0, lon: 0 })).join(
+      "\n",
     );
-    expect(GEOCODE_ENDPOINTS.some((e) => e.id === "nominatim-osm")).toBe(true);
-    expect(
-      GEOCODE_ENDPOINTS.find((e) => e.id === "nominatim-osm")?.cnFriendly,
-    ).toBe(false);
+    expect(joined).not.toMatch(/mirror-earth|amap|autonavi|qq\.com|tencent/i);
   });
 
   it("can bias search with a viewbox around a GPS point", () => {
-    const url = GEOCODE_ENDPOINTS[0].search("南山区", { lat: 22.54, lon: 114.05 });
+    const url = GEOCODE_ENDPOINTS[0].search("Covent Garden", { lat: 51.5074, lon: -0.1278 });
     expect(url).toContain("viewbox=");
-    expect(url).toContain("114");
+    expect(url).toContain("-0.72780");
   });
 });
 

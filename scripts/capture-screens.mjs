@@ -54,16 +54,16 @@ window.__EGCHO_CAPTURE__ = true;
 const places = [
   {
     id: "node/1", osmType: "node", osmId: 1, kind: "toilet",
-    name: "人民公园公共厕所", named: true, lat: 31.2325, lon: 121.4735,
+    name: "Hyde Park public toilets", named: true, lat: 51.5073, lon: -0.1657,
     distanceMeters: 140, source: "openstreetmap",
-    tags: { amenity: "toilets", name: "人民公园公共厕所", fee: "no", wheelchair: "yes", opening_hours: "24/7", changing_table: "yes", operator: "黄浦区市容" },
+    tags: { amenity: "toilets", name: "Hyde Park public toilets", fee: "no", wheelchair: "yes", opening_hours: "24/7", changing_table: "yes", operator: "Royal Parks" },
     photo: { status: "none", reason: "no-tagged-image" },
-    highlights: "· 全天开放，对公众免费。\\n· 有无障碍设施和尿布台。\\n· 由黄浦区市容运营。",
+    highlights: "· 全天开放，对公众免费。\\n· 有无障碍设施和尿布台。\\n· Operated as a public convenience.",
     highlightsNote: null
   },
   {
     id: "node/2", osmType: "node", osmId: 2, kind: "toilet",
-    name: "未命名公共厕所", named: false, lat: 31.234, lon: 121.476,
+    name: "未命名公共厕所", named: false, lat: 51.5085, lon: -0.1620,
     distanceMeters: 520, source: "openstreetmap",
     tags: { amenity: "toilets", access: "public" },
     photo: { status: "none", reason: "no-tagged-image" },
@@ -72,7 +72,7 @@ const places = [
   },
   {
     id: "way/3", osmType: "way", osmId: 3, kind: "bar",
-    name: "The Churchill Arms", named: true, lat: 31.231, lon: 121.472,
+    name: "The Churchill Arms", named: true, lat: 51.5068, lon: -0.1947,
     distanceMeters: 260, source: "openstreetmap",
     tags: {
       amenity: "pub", name: "The Churchill Arms",
@@ -86,7 +86,7 @@ const places = [
   },
   {
     id: "node/4", osmType: "node", osmId: 4, kind: "bar",
-    name: "未命名酒馆", named: false, lat: 31.236, lon: 121.478,
+    name: "未命名酒馆", named: false, lat: 51.5110, lon: -0.1700,
     distanceMeters: 890, source: "openstreetmap",
     tags: { amenity: "pub" },
     photo: { status: "none", reason: "no-tagged-image" },
@@ -107,7 +107,7 @@ window.fetch = async (input, init) => {
     });
   }
   if (url.includes("nominatim") && url.includes("reverse")) {
-    return new Response(JSON.stringify({ name: "人民广场附近", display_name: "人民广场附近" }), {
+    return new Response(JSON.stringify({ name: "Hyde Park, London", display_name: "Hyde Park, London" }), {
       headers: { "Content-Type": "application/json" },
     });
   }

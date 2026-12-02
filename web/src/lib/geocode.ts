@@ -12,13 +12,12 @@ export type GeocodeEndpoint = {
   search: (query: string, bias?: Coord) => string;
   reverse: (coord: Coord) => string;
   timeoutMs: number;
-  cnFriendly: boolean;
 };
 
 function nominatimParams(extra: Record<string, string>): string {
   return new URLSearchParams({
     format: "jsonv2",
-    "accept-language": "zh-CN",
+    "accept-language": "en,zh",
     ...extra,
   }).toString();
 }
@@ -33,35 +32,12 @@ function viewbox(bias: Coord, span = 0.6): string {
   ].join(",");
 }
 
-/** China-hosted Nominatim-compatible API first; official Nominatim as fallback. */
+/** Official Nominatim. No map-provider key is required. */
 export const GEOCODE_ENDPOINTS: GeocodeEndpoint[] = [
   {
-    id: "mirror-earth",
-    label: "镜像地球（Nominatim 兼容）",
-    cnFriendly: true,
-    timeoutMs: 12000,
-    search: (query, bias) =>
-      "https://api.mirror-earth.com/nominatim/search?" +
-      nominatimParams({
-        q: query,
-        addressdetails: "0",
-        limit: "5",
-        ...(bias ? { viewbox: viewbox(bias), bounded: "0" } : {}),
-      }),
-    reverse: (coord) =>
-      "https://api.mirror-earth.com/nominatim/reverse?" +
-      nominatimParams({
-        lat: String(coord.lat),
-        lon: String(coord.lon),
-        zoom: "16",
-        addressdetails: "1",
-      }),
-  },
-  {
     id: "nominatim-osm",
-    label: "Nominatim（openstreetmap.org，大陆可能被拦）",
-    cnFriendly: false,
-    timeoutMs: 10000,
+    label: "Nominatim（openstreetmap.org）",
+    timeoutMs: 12000,
     search: (query, bias) =>
       "https://nominatim.openstreetmap.org/search?" +
       nominatimParams({

@@ -1,9 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
-  clearAiSettings,
-  hasAmapKey,
+  clearSettings,
   hasApiKey,
-  loadAmapKey,
   loadSettings,
   maskKey,
   normalizeBaseUrl,
@@ -32,8 +30,7 @@ describe("maskKey", () => {
   });
 });
 
-
-describe("saveSettings merge", () => {
+describe("saveSettings", () => {
   beforeEach(() => {
     const mem: Record<string, string> = {};
     vi.stubGlobal("localStorage", {
@@ -47,27 +44,31 @@ describe("saveSettings merge", () => {
     });
   });
 
-  it("keeps the 高德 key when saving the AI key, and vice versa", () => {
-    saveSettings({ amapKey: "amap-secret-aaaa" });
-    expect(hasAmapKey()).toBe(true);
+  it("saves and clears only the AI key, ignoring leftover map-key fields in old storage", () => {
+    // Simulate a 0.3.0 settings blob that still had an Amap key.
+    (globalThis.localStorage as Storage).setItem(
+      "egcho.settings.v1",
+      JSON.stringify({
+        baseUrl: "https://api.openai.com/v1",
+        apiKey: "sk-old",
+        model: "gpt-4o-mini",
+        amapKey: "should-be-ignored",
+        tencentKey: "should-be-ignored",
+      }),
+    );
+    expect(loadSettings()?.apiKey).toBe("sk-old");
+    expect(JSON.stringify(loadSettings())).not.toMatch(/amap|tencent|should-be-ignored/);
+
+    saveSettings({ apiKey: "sk-new", model: "gpt-4o-mini", baseUrl: "https://api.openai.com" });
+    expect(hasApiKey()).toBe(true);
+    expect(loadSettings()?.apiKey).toBe("sk-new");
+    const raw = (globalThis.localStorage as Storage).getItem("egcho.settings.v1") || "";
+    expect(raw).not.toContain("amap");
+    expect(raw).not.toContain("tencent");
+    expect(raw).not.toContain("should-be-ignored");
+
+    clearSettings();
     expect(hasApiKey()).toBe(false);
     expect(loadSettings()).toBeNull();
-
-    saveSettings({
-      baseUrl: "https://api.deepseek.com",
-      apiKey: "sk-test-bbbb",
-      model: "deepseek-flash",
-    });
-    expect(loadAmapKey()).toBe("amap-secret-aaaa");
-    expect(loadSettings()?.model).toBe("deepseek-flash");
-    expect(loadSettings()?.baseUrl).toBe("https://api.deepseek.com/v1");
-
-    saveSettings({ amapKey: "amap-secret-cccc" });
-    expect(loadSettings()?.apiKey).toBe("sk-test-bbbb");
-    expect(loadAmapKey()).toBe("amap-secret-cccc");
-
-    clearAiSettings();
-    expect(hasApiKey()).toBe(false);
-    expect(loadAmapKey()).toBe("amap-secret-cccc");
   });
 });

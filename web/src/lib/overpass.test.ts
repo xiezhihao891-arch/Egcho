@@ -17,6 +17,7 @@ describe("classifyAmenity", () => {
     expect(classifyAmenity("toilets")).toBe("toilet");
     expect(classifyAmenity("bar")).toBe("bar");
     expect(classifyAmenity("pub")).toBe("bar");
+    expect(classifyAmenity("biergarten")).toBe("bar");
     expect(classifyAmenity("restaurant")).toBeNull();
     expect(classifyAmenity("cafe")).toBeNull();
     expect(classifyAmenity(undefined)).toBeNull();
@@ -113,16 +114,15 @@ describe("buildOverpassQuery", () => {
     expect(q).toContain('node["amenity"="toilets"](around:1500,31.23,121.47)');
     expect(q).toContain('node["amenity"="bar"]');
     expect(q).toContain('node["amenity"="pub"]');
+    expect(q).toContain('node["amenity"="biergarten"]');
     expect(q).toContain("out center tags;");
   });
 });
 
 describe("OVERPASS_ENDPOINTS", () => {
-  it("puts the China-reachable VK Maps instance first, and keeps official Overpass as fallback", () => {
-    expect(OVERPASS_ENDPOINTS[0]).toBe(
-      "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
-    );
-    expect(OVERPASS_ENDPOINTS).toContain("https://overpass-api.de/api/interpreter");
-    expect(overpassSourceLabel(OVERPASS_ENDPOINTS[0])).toContain("VK Maps");
+  it("uses official public Overpass first, with no China-only or commercial map hosts", () => {
+    expect(OVERPASS_ENDPOINTS[0]).toBe("https://overpass-api.de/api/interpreter");
+    expect(OVERPASS_ENDPOINTS.join(" ")).not.toMatch(/mail\.ru|amap|qq\.com|autonavi/);
+    expect(overpassSourceLabel(OVERPASS_ENDPOINTS[0])).toContain("overpass-api.de");
   });
 });

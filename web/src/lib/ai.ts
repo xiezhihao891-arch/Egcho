@@ -8,7 +8,7 @@ export function chatCompletionsUrl(baseUrl: string): string {
   return `${base}/chat/completions`;
 }
 
-const SYSTEM = `你是 Egcho 的地点说明助手。用户会提供已从高德地图或 OpenStreetMap 核实的资料。
+const SYSTEM = `你是 Egcho 的地点说明助手。用户会提供已从 OpenStreetMap 核实的标签。
 请用中文写出该地点的「特别的点」，2 至 4 条，每条一行，以「· 」开头，句子短、语气现代、不堆砌形容词。
 硬性规则：
 - 只许使用给定信息，不得编造或补充店名、评分、照片、营业时间、设施、价格或其他事实。

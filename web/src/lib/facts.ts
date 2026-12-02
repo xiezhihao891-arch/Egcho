@@ -119,9 +119,8 @@ function formatAddress(t: Record<string, string>): string | null {
 /** Compact, factual lines for the model. No guessed values. */
 export function groundTextForModel(place: OsmPlace): string {
   const facts = factsFromTags(place);
-  const sourceLabel = place.source === "amap" ? "高德地图" : "OpenStreetMap";
-  const unnamed =
-    place.source === "amap" ? "未知（高德未标注名称）" : "未知（OSM 未标注名称）";
+  const sourceLabel = "OpenStreetMap";
+  const unnamed = "未知（OSM 未标注名称）";
   const lines = [
     `名称：${place.named ? place.name : unnamed}`,
     `类型：${place.kind === "toilet" ? "公共厕所" : place.tags.amenity === "pub" ? "酒馆/pub" : "酒吧"}`,
@@ -150,8 +149,6 @@ const SKIP_RAW = new Set([
   "name:zh-Hant",
   "name:en",
   "amenity",
-  "amap_typecode",
-  "amap_type",
   "wikidata",
   "wikipedia",
   "wikimedia_commons",
